@@ -25,8 +25,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 Explain what factors you should consider when deciding to make a property/method private? Provide an example to support your response.
 
 ## Response 2
-
-
+A key factor to consider is whether a property or method should be publicly accessible. For instance, a Social Security number represents sensitive data that should not be directly accessed or modified by unauthorized entities.
 ---
 
 ## Prompt 3
@@ -56,3 +55,13 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+For this, the following line causes the error:
+```js
+return this.#secrets;
+```
+This happens because we want #secrets to remain inaccessible. However, the listSecrets() method returns a reference to the actual array rather than a separate copy. This means the data can still be accessed or modified through that reference.
+
+To fix this logic, we want to return a copy of the array instead of its reference, like so:
+ ```js
+ return [...this.#secrets];
+ ```
